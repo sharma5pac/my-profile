@@ -211,6 +211,17 @@ export interface About extends BasePageConfig {
       }>;
     }>;
   };
+  /** Interests and personal strengths section */
+  focus: {
+    /** Whether to display the section */
+    display: boolean;
+    /** Title of the section */
+    title: string;
+    /** Areas of interest */
+    interests: string[];
+    /** Personal strengths */
+    strengths: string[];
+  };
 }
 
 /**

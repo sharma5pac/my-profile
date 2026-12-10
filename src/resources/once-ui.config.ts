@@ -190,7 +190,7 @@ const schema: SchemaConfig = {
   type: "Person",
   name: "Emunot Sharma Emmanuel",
   description: home.description,
-  email: "ermunotsharma@gmail.com",
+  email: "emunotsharma@gmail.com",
 };
 
 // social links

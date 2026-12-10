@@ -1,6 +1,6 @@
 # Emunot Sharma Emmanuel — Portfolio
 
-Personal portfolio of **Emunot Sharma Emmanuel**, a Creative Designer & IT Specialist based in Kampala, Uganda. Design, motion graphics, video editing and web work.
+Personal portfolio of **Emunot Sharma Emmanuel**, a Creative Designer, IT Specialist, software developer and cybersecurity learner based in Kampala, Uganda. Design, software, security research and web work.
 
 Live site: [portfolio-yang-riks-projects.vercel.app](https://portfolio-yang-riks-projects.vercel.app)
 
