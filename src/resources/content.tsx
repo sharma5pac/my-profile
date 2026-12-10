@@ -8,12 +8,13 @@ const person: Person = {
   role: "Creative Designer & IT Specialist",
   avatar: "/images/avatar.jpg",
   email: "ermunotsharma@gmail.com",
-  location: "Africa/Kampala", // Uganda
+  location: "Kampala, Uganda",
+  timeZone: "Africa/Kampala",
   languages: ["English", "Luganda"], // Luganda is common in Uganda
 };
 
 const newsletter: Newsletter = {
-  display: true,
+  display: false,
   title: `Subscribe to ${person.firstName}'s Newsletter`,
   description: "My weekly newsletter about creativity and technology",
 };
@@ -23,6 +24,12 @@ const social: Social = [
     name: "GitHub",
     icon: "github",
     link: "https://github.com/sharma5pac",
+    essential: true,
+  },
+  {
+    name: "LinkedIn",
+    icon: "linkedin",
+    link: "https://www.linkedin.com/in/sharma-emmanuel/",
     essential: true,
   },
   {
@@ -41,10 +48,10 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: `/api/og/generate?title=${encodeURIComponent(`${person.name} — Portfolio`)}`,
   label: "Home",
   title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
+  description: `Portfolio website showcasing my work as a ${person.role} based in Kampala, Uganda.`,
   headline: "Move people, not just screens.",
   featured: {
     display: true,
@@ -179,11 +186,6 @@ const gallery: Gallery = {
   title: `Photo gallery – ${person.name}`,
   description: `A photo collection by ${person.name}`,
   images: [
-    {
-      src: "/images/gallery/horizontal-1.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
     {
       src: "/about-profile.png",
       alt: "Emunot Sharma Emmanuel",
