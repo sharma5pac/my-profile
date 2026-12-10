@@ -142,6 +142,7 @@ export type SchemaConfig = {
  * Social links for organization.
  */
 export type SameAsConfig = {
+  github: string;
   threads: string;
   linkedin: string;
   discord: string;

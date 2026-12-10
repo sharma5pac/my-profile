@@ -23,8 +23,10 @@ export type Person = {
   avatar: string;
   /** Email address */
   email: string;
-  /** IANA time zone location */
-  location: IANATimeZone;
+  /** Human-readable location, e.g. "Kampala, Uganda" */
+  location: string;
+  /** IANA time zone used for the local clock in the header */
+  timeZone: IANATimeZone;
   /** Languages spoken */
   languages?: string[];
 };
@@ -208,6 +210,17 @@ export interface About extends BasePageConfig {
         height: number;
       }>;
     }>;
+  };
+  /** Interests and personal strengths section */
+  focus: {
+    /** Whether to display the section */
+    display: boolean;
+    /** Title of the section */
+    title: string;
+    /** Areas of interest */
+    interests: string[];
+    /** Personal strengths */
+    strengths: string[];
   };
 }
 

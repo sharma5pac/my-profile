@@ -13,8 +13,10 @@ import {
 } from "@/types";
 import { home } from "./index";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL: string = "https://demo.magic-portfolio.com";
+// Production URL used for canonical links, sitemap and social previews.
+// Set NEXT_PUBLIC_BASE_URL (e.g. a custom domain) to override it.
+const baseURL: string =
+  process.env.NEXT_PUBLIC_BASE_URL ?? "https://portfolio-yang-riks-projects.vercel.app";
 
 const routes: RoutesConfig = {
   "/": true,
@@ -32,9 +34,7 @@ const display: DisplayConfig = {
 
 // Enable password protection on selected routes
 // Set password in the .env file, refer to .env.example
-const protectedRoutes: ProtectedRoutesConfig = {
-  "/work/automate-design-handovers-with-a-figma-to-code-pipeline": true,
-};
+const protectedRoutes: ProtectedRoutesConfig = {};
 
 // Import and set font for each variant
 import { Geist } from "next/font/google";
@@ -186,15 +186,16 @@ const mailchimp: MailchimpConfig = {
 
 // default schema data
 const schema: SchemaConfig = {
-  logo: "",
-  type: "Organization",
+  logo: "/images/avatar.jpg",
+  type: "Person",
   name: "Emunot Sharma Emmanuel",
   description: home.description,
-  email: "ermunotsharma@gmail.com",
+  email: "emunotsharma@gmail.com",
 };
 
 // social links
 const sameAs: SameAsConfig = {
+  github: "https://github.com/sharma5pac",
   threads: "",
   linkedin: "https://www.linkedin.com/in/sharma-emmanuel/",
   discord: "",
