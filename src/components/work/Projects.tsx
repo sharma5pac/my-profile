@@ -7,6 +7,14 @@ interface ProjectsProps {
   exclude?: string[];
 }
 
+// 16:9 media slots for the learning projects. Missing files render a placeholder.
+const mediaSlots: Record<string, string> = {
+  "dark-gpt": "/projects/darkgpt.png",
+  "muyondo-av": "/projects/muyondoav.png",
+  "web-api-security-exercises": "/projects/web-security.png",
+  "web-development-projects": "/projects/web-dev.png",
+};
+
 export function Projects({ range, exclude }: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
 
@@ -41,6 +49,9 @@ export function Projects({ range, exclude }: ProjectsProps) {
           description={post.metadata.summary}
           tag={post.metadata.tag}
           link={post.metadata.link || ""}
+          mediaSrc={mediaSlots[post.slug]}
+          mediaAlt={`${post.metadata.title} project preview`}
+          mediaHref={post.metadata.link || undefined}
         />
       ))}
     </Grid>
