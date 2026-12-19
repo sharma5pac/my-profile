@@ -1,84 +1,60 @@
 "use client";
 
-import {
-  AvatarGroup,
-  Carousel,
-  Column,
-  Flex,
-  Heading,
-  SmartLink,
-  Text,
-} from "@once-ui-system/core";
+import { Carousel, Column, Heading, Row, SmartLink, Tag, Text } from "@once-ui-system/core";
 
 interface ProjectCardProps {
-  href: string;
-  priority?: boolean;
   images: string[];
   title: string;
-  content: string;
   description: string;
-  avatars: { src: string }[];
+  tag?: string;
   link: string;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
-  href,
   images = [],
   title,
-  content,
   description,
-  avatars,
+  tag,
   link,
 }) => {
   return (
-    <Column fillWidth gap="m">
+    <Column fillWidth fillHeight gap="m">
       {images.length > 0 && (
         <Carousel
-          sizes="(max-width: 960px) 100vw, 960px"
+          aspectRatio="4 / 3"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
           items={images.map((image) => ({
             slide: image,
             alt: title,
           }))}
         />
       )}
-      <Flex
-        s={{ direction: "column" }}
-        fillWidth
-        paddingX="s"
-        paddingTop="12"
-        paddingBottom="24"
-        gap="l"
-      >
-        {title && (
-          <Flex flex={5}>
-            <Heading as="h2" wrap="balance" variant="heading-strong-xl">
-              {title}
-            </Heading>
-          </Flex>
+      <Column fillWidth fillHeight paddingX="s" paddingTop="12" paddingBottom="24" gap="8">
+        {tag && (
+          <Row>
+            <Tag size="s">{tag}</Tag>
+          </Row>
         )}
-        {(avatars?.length > 0 || description?.trim() || content?.trim()) && (
-          <Column flex={7} gap="16">
-            {avatars?.length > 0 && <AvatarGroup avatars={avatars} size="m" reverse />}
-            {description?.trim() && (
-              <Text wrap="balance" variant="body-default-s" onBackground="neutral-weak">
-                {description}
-              </Text>
-            )}
-            <Flex gap="24" wrap>
-              {/* Removed 'Read case study' link per user request */}
-              {link && (
-                <SmartLink
-                  suffixIcon="arrowUpRightFromSquare"
-                  style={{ margin: "0", width: "fit-content" }}
-                  href={link}
-                >
-                  <Text variant="body-default-s">View project</Text>
-                </SmartLink>
-              )}
-            </Flex>
-          </Column>
+        <Heading as="h2" wrap="balance" variant="heading-strong-s">
+          {title}
+        </Heading>
+        {description?.trim() && (
+          <Text wrap="balance" variant="body-default-xs" onBackground="neutral-weak">
+            {description}
+          </Text>
         )}
-      </Flex>
+        {link && (
+          <Row style={{ marginTop: "auto" }} paddingTop="8">
+            <SmartLink
+              suffixIcon="arrowUpRightFromSquare"
+              style={{ margin: "0", width: "fit-content" }}
+              href={link}
+            >
+              <Text variant="body-default-xs">View project</Text>
+            </SmartLink>
+          </Row>
+        )}
+      </Column>
     </Column>
   );
 };

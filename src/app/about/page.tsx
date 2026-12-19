@@ -49,6 +49,11 @@ export default function About() {
       display: about.technical.display,
       items: about.technical.skills.map((skill) => skill.title),
     },
+    {
+      title: about.focus.title,
+      display: about.focus.display,
+      items: [],
+    },
   ];
   return (
     <Column maxWidth="m">
@@ -332,6 +337,35 @@ export default function About() {
                     )}
                   </Column>
                 ))}
+              </Column>
+            </>
+          )}
+          {about.focus.display && (
+            <>
+              <Heading as="h2" id={about.focus.title} variant="display-strong-s" marginBottom="40">
+                {about.focus.title}
+              </Heading>
+              <Column fillWidth gap="l" marginBottom="40">
+                <Column fillWidth gap="8">
+                  <Text variant="heading-strong-m">Areas of interest</Text>
+                  <Row wrap gap="8">
+                    {about.focus.interests.map((interest, index) => (
+                      <Tag key={`${interest}-${index}`} size="l">
+                        {interest}
+                      </Tag>
+                    ))}
+                  </Row>
+                </Column>
+                <Column fillWidth gap="8">
+                  <Text variant="heading-strong-m">Personal strengths</Text>
+                  <Row wrap gap="8">
+                    {about.focus.strengths.map((strength, index) => (
+                      <Tag key={`${strength}-${index}`} size="l">
+                        {strength}
+                      </Tag>
+                    ))}
+                  </Row>
+                </Column>
               </Column>
             </>
           )}

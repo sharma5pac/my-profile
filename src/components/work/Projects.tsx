@@ -1,5 +1,5 @@
 import { getPosts } from "@/utils/utils";
-import { Column, Row } from "@once-ui-system/core";
+import { Grid } from "@once-ui-system/core";
 import { ProjectCard } from "@/components";
 
 interface ProjectsProps {
@@ -24,25 +24,25 @@ export function Projects({ range, exclude }: ProjectsProps) {
     : sortedProjects;
 
   return (
-    <Row fillWidth gap="xl" marginBottom="40" paddingX="l" wrap s={{ direction: "column", gap: "xl" }}>
-      {displayedProjects.map((post, index) => (
-        <Column
+    <Grid
+      fillWidth
+      gap="24"
+      marginBottom="40"
+      paddingX="l"
+      columns="4"
+      m={{ columns: "2" }}
+      s={{ columns: "1" }}
+    >
+      {displayedProjects.map((post) => (
+        <ProjectCard
           key={post.slug}
-          style={{ flex: 1, minWidth: "320px" }}
-          s={{ flex: 1 }}
-        >
-          <ProjectCard
-            priority={index < 2}
-            href={`/work/${post.slug}`}
-            images={post.metadata.images}
-            title={post.metadata.title}
-            description={post.metadata.summary}
-            content={post.content}
-            avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
-            link={post.metadata.link || ""}
-          />
-        </Column>
+          images={post.metadata.images}
+          title={post.metadata.title}
+          description={post.metadata.summary}
+          tag={post.metadata.tag}
+          link={post.metadata.link || ""}
+        />
       ))}
-    </Row>
+    </Grid>
   );
 }

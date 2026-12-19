@@ -1,91 +1,81 @@
-# Magic Portfolio
+# Emunot Sharma Emmanuel — Portfolio
 
-Magic Portfolio is a simple, clean, beginner-friendly portfolio template. It supports an MDX-based content system for projects and blog posts, an about / CV page and a gallery.
+Personal portfolio of **Emunot Sharma Emmanuel**, a Creative Designer, IT Specialist, software developer and cybersecurity learner based in Kampala, Uganda. Design, software, security research and web work.
 
-View the demo [here](https://demo.magic-portfolio.com).
+Live site: [portfolio-yang-riks-projects.vercel.app](https://portfolio-yang-riks-projects.vercel.app)
 
-![Magic Portfolio](public/images/og/home.jpg)
+## Stack
+
+- [Next.js](https://nextjs.org/) (App Router)
+- [Once UI](https://once-ui.com) — design system and components
+- MDX for project case studies
+- TypeScript, Sass
+
+Built on the [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) template.
 
 ## Getting started
 
-**1. Clone the repository**
-```
-git clone https://github.com/once-ui-system/magic-portfolio.git
-```
+Requires Node.js 18.17+.
 
-**2. Install dependencies**
-```
+```bash
 npm install
-```
-
-**3. Run dev server**
-```
 npm run dev
 ```
 
-**4. Edit config**
+The dev server runs on [http://localhost:3000](http://localhost:3000).
+
+## Project structure
+
 ```
-src/resources/once-ui.config.js
+src/
+  app/                 # routes: home, about, work, blog, gallery
+  app/work/projects/   # project case studies (.mdx)
+  components/          # layout, cards, header/footer, MDX helpers
+  resources/
+    content.tsx        # personal info, socials, CV and page copy
+    once-ui.config.ts  # theme, routes, SEO, effects
+  types/
+public/images/         # avatar, project images, gallery
 ```
 
-**5. Edit content**
+## Editing content
+
+- **Bio, socials, experience, skills** — `src/resources/content.tsx`
+- **Theme, enabled routes, SEO base URL, schema** — `src/resources/once-ui.config.ts`
+- **Projects** — add an `.mdx` file with frontmatter to `src/app/work/projects/`
+- **Projects shown on the home page** — `src/components/work/Projects.tsx`
+
+Frontmatter fields for a project:
+
+```yaml
+title: "Project name"
+publishedAt: "2024-06-01"
+summary: "One-line description used on cards and social previews."
+image: "/images/projects/example/cover.jpg"
+images:
+  - "/images/projects/example/cover.jpg"
+tag: "Web Development"
+team:
+  - name: "Emunot Sharma"
+    role: "Designer & Developer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/sharma-emmanuel/"
+link: "https://example.com"
 ```
-src/resources/content.js
-```
 
-**6. Create blog posts / projects**
-```
-Add a new .mdx file to src/app/blog/posts or src/app/work/projects
-```
+## Environment variables
 
-Magic Portfolio was built with [Once UI](https://once-ui.com) for [Next.js](https://nextjs.org). It requires Node.js v18.17+.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_BASE_URL` | Canonical site URL used in metadata, sitemap and social previews. Defaults to the Vercel production URL. |
+| `PAGE_ACCESS_PASSWORD` | Password for routes listed in `protectedRoutes` (none are enabled by default). |
 
-## Documentation
+Copy `.env.example` to `.env.local` if you need to override them.
 
-Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfolio/quick-start)
+## Deployment
 
-## Features
+The repo is connected to Vercel and deploys from `master`. Make sure **Deployment Protection** is disabled for Production if the site should be publicly reachable.
 
-### Once UI
-- All tokens, components & features of [Once UI](https://once-ui.com)
+## License and attribution
 
-### SEO
-- Automatic open-graph and X image generation with next/og
-- Automatic schema and metadata generation based on the content file
-
-### Design
-- Responsive layout optimized for all screen sizes
-- Timeless design without heavy animations and motion
-- Endless customization options through [data attributes](https://once-ui.com/docs/theming)
-
-### Content
-- Render sections conditionally based on the content file
-- Enable or disable pages for blog, work, gallery and about / CV
-- Generate and display social links automatically
-- Set up password protection for URLs
-
-### Localization
-- A localized, earlier version of Magic Portfolio is available with the next-intl library
-- To use localization, switch to the 'i18n' branch
-
-## Creators
-
-Lorant One: [Threads](https://www.threads.net/@lorant.one) / [LinkedIn](https://www.linkedin.com/in/lorant-one/)
-
-## Get involved
-
-- Join the Design Engineers Club on [Discord](https://discord.com/invite/5EyAQ4eNdS) and share your project with us!
-- Deployed your docs? Share it on the [Once UI Hub](https://once-ui.com/hub) too! We feature our favorite apps on our landing page.
-
-## License
-
-Distributed under the CC BY-NC 4.0 License.
-- Attribution is required.
-- Commercial usage is not allowed.
-- You can extend the license to [Dopler CC](https://dopler.app/license) by purchasing a [Once UI Pro](https://once-ui.com/pricing) license.
-
-See `LICENSE.txt` for more information.
-
-## Deploy with Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&project-name=portfolio&repository-name=portfolio&redirect-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&demo-title=Magic%20Portfolio&demo-description=Showcase%20your%20designers%20or%20developer%20portfolio&demo-url=https%3A%2F%2Fdemo.magic-portfolio.com&demo-image=%2F%2Fraw.githubusercontent.com%2Fonce-ui-system%2Fmagic-portfolio%2Fmain%2Fpublic%2Fimages%2Fog%2Fhome.jpg)
+The site content and images are © Emunot Sharma Emmanuel. The underlying Magic Portfolio template is distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); attribution to Once UI is required and is kept in the footer. Commercial use of the template requires a [Once UI Pro](https://once-ui.com/pricing) license.
